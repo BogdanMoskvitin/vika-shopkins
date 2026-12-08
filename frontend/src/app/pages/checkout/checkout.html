@@ -1,0 +1,167 @@
+<div class="checkout-page">
+  <header class="checkout-header">
+    <a class="logo" routerLink="/">vika<span>.</span></a>
+    <a class="back-link" routerLink="/">← Вернуться в магазин</a>
+  </header>
+
+  <main class="checkout-container">
+    @if (completedOrder; as order) {
+      <section class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h1>Заказ успешно оформлен!</h1>
+
+        <p class="success-description">
+          Спасибо за покупку! Ваш заказ принят в обработку.
+        </p>
+
+        <div class="order-info">
+          <div>
+            <span>Номер заказа</span>
+            <strong>№{{ order.id }}</strong>
+          </div>
+
+          <div>
+            <span>Сумма заказа</span>
+            <strong>{{ order.total.toLocaleString('ru-RU') }} ₽</strong>
+          </div>
+
+          <div>
+            <span>Статус</span>
+            <strong>{{ order.status }}</strong>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="primary-button" (click)="goToOrders()">
+            Перейти к заказам
+          </button>
+
+          <a class="secondary-button" routerLink="/">
+            Продолжить покупки
+          </a>
+        </div>
+      </section>
+    } @else {
+      <div class="checkout-title">
+        <h1>Оформление заказа</h1>
+        <p>Заполните данные для доставки заказа</p>
+      </div>
+
+      @if (cart.items().length === 0) {
+        <section class="empty-cart">
+          <h2>Корзина пуста</h2>
+          <p>Добавьте товары, чтобы оформить заказ.</p>
+
+          <a class="primary-button" routerLink="/">
+            Перейти в каталог
+          </a>
+        </section>
+      } @else {
+        <div class="checkout-layout">
+          <section class="checkout-form-card">
+            <h2>Данные получателя</h2>
+
+            <form (ngSubmit)="submitOrder()">
+              <div class="form-field">
+                <label for="recipientName">Имя получателя *</label>
+                <input
+                  id="recipientName"
+                  type="text"
+                  name="recipientName"
+                  [(ngModel)]="recipientName"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  placeholder="Введите имя"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Номер телефона *</label>
+                <input
+                  id="phone"
+                  type="tel"
+                  name="phone"
+                  [(ngModel)]="phone"
+                  required
+                  minlength="5"
+                  maxlength="30"
+                  placeholder="+7 (999) 123-45-67"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="address">Адрес доставки *</label>
+                <textarea
+                  id="address"
+                  name="address"
+                  [(ngModel)]="address"
+                  required
+                  minlength="5"
+                  maxlength="300"
+                  rows="3"
+                  placeholder="Город, улица, дом, квартира"
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="comment">Комментарий к заказу</label>
+                <textarea
+                  id="comment"
+                  name="comment"
+                  [(ngModel)]="comment"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Дополнительная информация (необязательно)"
+                ></textarea>
+              </div>
+
+              @if (error) {
+                <div class="error-message">
+                  {{ error }}
+                </div>
+              }
+
+              <button
+                class="submit-button"
+                type="submit"
+                [disabled]="submitting"
+              >
+                {{ submitting ? 'Оформляем заказ...' : 'Подтвердить заказ' }}
+              </button>
+            </form>
+          </section>
+
+          <aside class="order-summary">
+            <h2>Ваш заказ</h2>
+
+            <div class="summary-items">
+              @for (item of cart.items(); track item.product.id) {
+                <div class="summary-item">
+                  <div class="item-info">
+                    <strong>{{ item.product.name }}</strong>
+                    <span>{{ item.quantity }} шт. × {{ item.product.price.toLocaleString('ru-RU') }} ₽</span>
+                  </div>
+
+                  <strong class="item-price">
+                    {{ (item.product.price * item.quantity).toLocaleString('ru-RU') }} ₽
+                  </strong>
+                </div>
+              }
+            </div>
+
+            <div class="summary-total">
+              <span>Итого</span>
+              <strong>{{ cart.totalPrice().toLocaleString('ru-RU') }} ₽</strong>
+            </div>
+
+            <p class="summary-note">
+              Окончательная стоимость будет рассчитана при оформлении заказа.
+            </p>
+          </aside>
+        </div>
+      }
+    }
+  </main>
+</div>

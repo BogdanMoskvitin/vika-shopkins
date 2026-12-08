@@ -1,0 +1,53 @@
+<div class="product-page">
+  <a routerLink="/" class="back-link">← Вернуться в каталог</a>
+
+  @if (loading()) {
+    <div class="status-message">
+      Загружаем информацию о товаре...
+    </div>
+  } @else if (error()) {
+    <div class="status-message error">
+      {{ error() }}
+    </div>
+  } @else if (product(); as item) {
+    <div class="product-card">
+      <div class="product-image">
+        <span>{{ getProductIcon(item.category) }}</span>
+      </div>
+
+      <div class="product-info">
+        <div class="product-category">{{ item.category }}</div>
+
+        <h1>{{ item.name }}</h1>
+
+        <p class="product-description">
+          {{ item.description }}
+        </p>
+
+        <div class="product-price">
+          {{ formatPrice(item.price) }}
+        </div>
+
+        <div class="product-stock">
+          @if (item.stock > 0) {
+            <span class="in-stock">В наличии: {{ item.stock }} шт.</span>
+          } @else {
+            <span class="out-of-stock">Нет в наличии</span>
+          }
+        </div>
+
+        <button
+          class="add-button"
+          [disabled]="item.stock <= 0"
+          (click)="addToCart()"
+        >
+          Добавить в корзину
+        </button>
+
+        @if (message()) {
+          <div class="cart-message">{{ message() }}</div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,400 @@
+
+.profile-page {
+  min-height: 70vh;
+  padding: 60px 20px;
+  background: #f8f7f4;
+}
+
+.profile-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #536b59;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.profile-card {
+  padding: 40px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.profile-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.profile-card h1 {
+  margin: 0;
+  color: #354c3c;
+  font-size: 28px;
+}
+
+.profile-subtitle {
+  margin: 10px 0 30px;
+  color: #888;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-field label {
+  color: #888;
+  font-size: 13px;
+}
+
+.profile-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dedbd5;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.profile-field input:focus {
+  border-color: #536b59;
+}
+
+.profile-field input:disabled {
+  background: #f5f4f1;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.profile-field small {
+  color: #999;
+  font-size: 12px;
+}
+
+.profile-message {
+  color: #666;
+  line-height: 1.6;
+}
+
+.profile-message a {
+  display: block;
+  margin-top: 12px;
+  color: #354c3c;
+}
+
+.save-button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #536b59;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #354c3c;
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.profile-alert {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.profile-alert.error {
+  background: #fff0ef;
+  color: #b42318;
+}
+
+.profile-alert.success {
+  background: #edf7ef;
+  color: #28743a;
+}
+
+/* История заказов */
+
+.orders-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.orders-section h2,
+.password-section h2 {
+  margin: 0;
+  color: #354c3c;
+  font-size: 21px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #eae8e2;
+  border-radius: 10px;
+  background: #fdfdfc;
+}
+
+.order-card-info,
+.order-card-action {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.order-card-info strong {
+  color: #354c3c;
+  font-size: 16px;
+}
+
+.order-card-info span {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-card-action {
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.order-card-action > strong {
+  color: #354c3c;
+  font-size: 16px;
+}
+
+.details-button,
+.close-details-button {
+  padding: 8px 13px;
+  border: 1px solid #536b59;
+  border-radius: 7px;
+  background: white;
+  color: #536b59;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.details-button:hover,
+.close-details-button:hover {
+  background: #536b59;
+  color: white;
+}
+
+/* Подробности заказа */
+
+.order-details {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #dfe6df;
+  border-radius: 12px;
+  background: #f8faf7;
+}
+
+.order-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.order-details-header h3 {
+  margin: 0;
+  color: #354c3c;
+  font-size: 19px;
+}
+
+.order-details h4 {
+  margin: 24px 0 14px;
+  color: #354c3c;
+  font-size: 16px;
+}
+
+.order-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 13px;
+  font-size: 14px;
+}
+
+.order-detail-row span,
+.order-address span {
+  color: #888;
+}
+
+.order-detail-row strong,
+.order-address strong {
+  color: #333;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.order-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e5e9e3;
+  font-size: 14px;
+}
+
+.order-product > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.order-product > div strong {
+  color: #354c3c;
+  font-weight: 500;
+}
+
+.order-product > div span {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-product > strong {
+  flex-shrink: 0;
+  color: #354c3c;
+  font-weight: 600;
+}
+
+.order-detail-total {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #dfe6df;
+  font-size: 16px;
+}
+
+.order-detail-total strong {
+  color: #354c3c;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.order-address {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.password-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.password-description {
+  margin: 10px 0 24px;
+  color: #888;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.logout-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #354c3c;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #263b2d;
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 30px 15px;
+  }
+
+  .profile-card {
+    padding: 25px 20px;
+  }
+
+  .order-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .order-card-action > strong {
+    font-size: 14px;
+  }
+
+  .order-details {
+    padding: 16px;
+  }
+
+  .order-details-header h3 {
+    font-size: 17px;
+  }
+
+  .order-detail-row,
+  .order-product {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .order-card {
+    flex-direction: column;
+  }
+
+  .order-card-action {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

@@ -1,0 +1,259 @@
+<main class="profile-page">
+  <div class="profile-container">
+    <a class="back-link" routerLink="/">← Вернуться в магазин</a>
+
+    <div class="profile-card">
+      <div class="profile-icon">👤</div>
+
+      <h1>Личный кабинет</h1>
+      <p class="profile-subtitle">Управление личными данными</p>
+
+      @if (!auth.isInitialized()) {
+        <div class="profile-message">
+          Загружаем данные...
+        </div>
+      } @else if (!auth.isAuthenticated()) {
+        <div class="profile-message">
+          Для просмотра личного кабинета необходимо войти в аккаунт.
+          <a routerLink="/login">Войти</a>
+        </div>
+      } @else {
+        <div class="profile-info">
+          <div class="profile-field">
+            <label for="profile-name">Имя</label>
+            <input
+              id="profile-name"
+              type="text"
+              [value]="name()"
+              (input)="name.set($any($event.target).value)"
+              maxlength="100"
+            />
+          </div>
+
+          <div class="profile-field">
+            <label for="profile-email">Email</label>
+            <input
+              id="profile-email"
+              type="email"
+              [value]="auth.user()?.email || ''"
+              disabled
+            />
+            <small>Email нельзя изменить</small>
+          </div>
+
+          <div class="profile-field">
+            <label for="profile-phone">Телефон</label>
+            <input
+              id="profile-phone"
+              type="tel"
+              [value]="phone()"
+              (input)="phone.set($any($event.target).value)"
+              maxlength="30"
+            />
+          </div>
+        </div>
+
+        @if (error()) {
+          <div class="profile-alert error">
+            {{ error() }}
+          </div>
+        }
+
+        @if (success()) {
+          <div class="profile-alert success">
+            {{ success() }}
+          </div>
+        }
+
+        <button
+          class="save-button"
+          [disabled]="saving()"
+          (click)="saveProfile()"
+        >
+          {{ saving() ? 'Сохраняем...' : 'Сохранить изменения' }}
+        </button>
+
+        <div class="orders-section">
+          <h2>История заказов</h2>
+
+          @if (ordersLoading()) {
+            <div class="profile-message">
+              Загружаем заказы...
+            </div>
+          } @else if (orders().length === 0) {
+            <div class="profile-message">
+              У вас пока нет заказов.
+            </div>
+          } @else {
+            <div class="orders-list">
+              @for (order of orders(); track order.id) {
+                <div class="order-card">
+                  <div class="order-card-info">
+                    <strong>Заказ №{{ order.id }}</strong>
+                    <span>{{ order.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                    <span>Статус: {{ order.status }}</span>
+                  </div>
+
+                  <div class="order-card-action">
+                    <strong>{{ order.total.toLocaleString('ru-RU') }} ₽</strong>
+                    <button
+                      class="details-button"
+                      (click)="openOrder(order.id)"
+                    >
+                      Подробнее
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (ordersError()) {
+            <div class="profile-alert error">
+              {{ ordersError() }}
+            </div>
+          }
+
+          @if (orderLoading()) {
+            <div class="profile-message">
+              Загружаем подробности заказа...
+            </div>
+          }
+
+          @if (selectedOrder(); as order) {
+            <div class="order-details">
+              <div class="order-details-header">
+                <h3>Заказ №{{ order.id }}</h3>
+                <button
+                  class="close-details-button"
+                  (click)="closeOrder()"
+                >
+                  Закрыть
+                </button>
+              </div>
+
+              <div class="order-detail-row">
+                <span>Дата оформления</span>
+                <strong>{{ order.created_at | date:'dd.MM.yyyy HH:mm' }}</strong>
+              </div>
+
+              <div class="order-detail-row">
+                <span>Статус</span>
+                <strong>{{ order.status }}</strong>
+              </div>
+
+              <h4>Товары</h4>
+
+              @for (item of order.items; track item.product_id) {
+                <div class="order-product">
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.quantity }} шт. × {{ item.price.toLocaleString('ru-RU') }} ₽</span>
+                  </div>
+
+                  <strong>{{ item.subtotal.toLocaleString('ru-RU') }} ₽</strong>
+                </div>
+              }
+
+              <div class="order-detail-row order-detail-total">
+                <span>Итого</span>
+                <strong>{{ order.total.toLocaleString('ru-RU') }} ₽</strong>
+              </div>
+
+              <h4>Доставка</h4>
+
+              <div class="order-detail-row">
+                <span>Получатель</span>
+                <strong>{{ order.recipient_name }}</strong>
+              </div>
+
+              <div class="order-detail-row">
+                <span>Телефон</span>
+                <strong>{{ order.phone }}</strong>
+              </div>
+
+              <div class="order-address">
+                <span>Адрес</span>
+                <strong>{{ order.address }}</strong>
+              </div>
+
+              @if (order.comment) {
+                <div class="order-address">
+                  <span>Комментарий</span>
+                  <strong>{{ order.comment }}</strong>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="password-section">
+          <h2>Смена пароля</h2>
+          <p class="password-description">
+            Для безопасности сначала укажите текущий пароль.
+          </p>
+
+          <div class="profile-info">
+            <div class="profile-field">
+              <label for="current-password">Текущий пароль</label>
+              <input
+                id="current-password"
+                type="password"
+                autocomplete="current-password"
+                [value]="currentPassword()"
+                (input)="currentPassword.set($any($event.target).value)"
+              />
+            </div>
+
+            <div class="profile-field">
+              <label for="new-password">Новый пароль</label>
+              <input
+                id="new-password"
+                type="password"
+                autocomplete="new-password"
+                [value]="newPassword()"
+                (input)="newPassword.set($any($event.target).value)"
+              />
+              <small>Минимум 8 символов</small>
+            </div>
+
+            <div class="profile-field">
+              <label for="confirm-password">Повторите новый пароль</label>
+              <input
+                id="confirm-password"
+                type="password"
+                autocomplete="new-password"
+                [value]="confirmPassword()"
+                (input)="confirmPassword.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+
+          @if (passwordError()) {
+            <div class="profile-alert error">
+              {{ passwordError() }}
+            </div>
+          }
+
+          @if (passwordSuccess()) {
+            <div class="profile-alert success">
+              {{ passwordSuccess() }}
+            </div>
+          }
+
+          <button
+            class="save-button"
+            [disabled]="changingPassword()"
+            (click)="changePassword()"
+          >
+            {{ changingPassword() ? 'Изменяем пароль...' : 'Изменить пароль' }}
+          </button>
+        </div>
+
+        <button class="logout-button" (click)="logout()">
+          Выйти из аккаунта
+        </button>
+      }
+    </div>
+  </div>
+</main>

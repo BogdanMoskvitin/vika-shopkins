@@ -1,0 +1,279 @@
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" routerLink="/">
+      vika<span>.</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      @if (auth.isAuthenticated()) {
+        <a class="user-greeting profile-link" routerLink="/profile">
+          Привет, {{ auth.user()?.name }}!
+        </a>
+
+        <button class="auth-button" (click)="logout()">
+          Выйти
+        </button>
+      } @else {
+        <a class="auth-button" routerLink="/login">
+          Войти
+        </a>
+
+        <a class="auth-button register-button" routerLink="/register">
+          Регистрация
+        </a>
+      }
+
+      <button class="cart-header-button" (click)="toggleCart()">
+        <span>♧</span>
+        Корзина
+        <span class="cart-count">{{ cart.totalCount() }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span></span>
+        МАГАЗИН ТОВАРОВ ДЛЯ ДОМА
+      </div>
+
+      <h1>
+        Создавай уют.<br />
+        <span>Живи красиво.</span>
+      </h1>
+
+      <p>
+        Предметы, которые превращают обычный дом
+        в место, куда всегда хочется возвращаться.
+      </p>
+
+      <a href="#catalog" class="hero-button">
+        Смотреть каталог <span>→</span>
+      </a>
+    </div>
+
+    <div class="hero-decoration">
+      <div class="hero-circle"></div>
+      <div class="hero-card">
+        <span>HOME</span>
+        <div class="hero-plant">🌿</div>
+        <small>Маленькие детали. Большой уют.</small>
+      </div>
+      <div class="hero-label">EST. 2026</div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">НАШ АССОРТИМЕНТ</div>
+        <h2>Популярные товары</h2>
+        <p>Всё необходимое для вашего пространства</p>
+      </div>
+
+      <div class="product-count">
+        {{ products().length }} товаров
+      </div>
+    </div>
+
+    <div class="catalog-controls">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Найти что-нибудь уютное..."
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+      <select
+        class="sort-select"
+        [value]="selectedSort()"
+        (change)="onSortChange($event)"
+      >
+        <option value="">По умолчанию</option>
+        <option value="price_asc">Сначала дешевле</option>
+        <option value="price_desc">Сначала дороже</option>
+      </select>
+    </div>
+
+    <div class="category-list">
+      @for (category of categories; track category) {
+        <button
+          class="category-button"
+          [class.active]="
+            (category === 'Все товары' && !selectedCategory()) ||
+            category === selectedCategory()
+          "
+          (click)="onCategoryChange(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="message">Загружаем товары...</div>
+    } @else if (error()) {
+      <div class="message error">{{ error() }}</div>
+    } @else if (products().length === 0) {
+      <div class="message">
+        По вашему запросу ничего не найдено.
+      </div>
+    } @else {
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card">
+            <a
+              class="product-image product-link"
+              [routerLink]="['/products', product.id]"
+            >
+              <span class="product-category">
+                {{ product.category }}
+              </span>
+
+              <span class="product-emoji">
+                {{ getProductIcon(product.category) }}
+              </span>
+
+              @if (product.stock === 0) {
+                <span class="out-of-stock">Нет в наличии</span>
+              }
+            </a>
+
+            <div class="product-info">
+              <a
+                class="product-name product-link"
+                [routerLink]="['/products', product.id]"
+              >
+                {{ product.name }}
+              </a>
+
+              <p class="product-description">
+                {{ product.description }}
+              </p>
+
+              <div class="product-bottom">
+                <strong>{{ formatPrice(product.price) }}</strong>
+
+                <span class="stock">
+                  @if (product.stock > 0) {
+                    В наличии: {{ product.stock }}
+                  } @else {
+                    Нет в наличии
+                  }
+                </span>
+              </div>
+
+              <button
+                class="add-cart-button"
+                [disabled]="product.stock === 0"
+                (click)="addToCart(product)"
+              >
+                {{ product.stock === 0 ? 'Нет в наличии' : 'В корзину' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-icon">✦</div>
+    <div>
+      <h2>Дом начинается с деталей</h2>
+      <p>
+        Vika Shop — место, где каждая вещь помогает
+        создать пространство с характером.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contacts">
+  <a class="logo" href="/">vika<span>.</span></a>
+  <p>© 2026 Vika Shop. Всё для вашего уюта.</p>
+</footer>
+
+@if (cartOpen()) {
+  <div class="cart-overlay" (click)="toggleCart()">
+    <aside class="cart-panel" (click)="$event.stopPropagation()">
+      <div class="cart-heading">
+        <h2>Корзина</h2>
+        <button class="cart-close" (click)="toggleCart()">×</button>
+      </div>
+
+      @if (cart.items().length === 0) {
+        <div class="cart-empty">
+          <div>🛍️</div>
+          <h3>Корзина пока пуста</h3>
+          <p>Добавьте товары из каталога</p>
+        </div>
+      } @else {
+        <div class="cart-items">
+          @for (item of cart.items(); track item.product.id) {
+            <div class="cart-item">
+              <div class="cart-item-icon">
+                {{ getProductIcon(item.product.category) }}
+              </div>
+
+              <div class="cart-item-info">
+                <strong>{{ item.product.name }}</strong>
+                <span>{{ formatPrice(item.product.price) }}</span>
+
+                <div class="quantity-controls">
+                  <button (click)="cart.decrease(item.product.id)">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button
+                    [disabled]="item.quantity >= item.product.stock"
+                    (click)="cart.increase(item.product.id)"
+                  >+</button>
+                </div>
+              </div>
+
+              <button
+                class="remove-item"
+                (click)="cart.remove(item.product.id)"
+                title="Удалить товар"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-total">
+            <span>Итого:</span>
+            <strong>{{ formatPrice(cart.totalPrice()) }}</strong>
+          </div>
+
+          @if (auth.isAuthenticated()) {
+            <a class="checkout-button" routerLink="/checkout">
+              Оформить заказ
+            </a>
+          } @else {
+            <a class="checkout-button" routerLink="/login">
+              Войти для оформления заказа
+            </a>
+          }
+        </div>
+      }
+
+      @if (cartMessage()) {
+        <div class="cart-message">{{ cartMessage() }}</div>
+      }
+    </aside>
+  </div>
+}

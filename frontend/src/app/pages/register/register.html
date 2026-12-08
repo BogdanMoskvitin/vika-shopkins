@@ -1,0 +1,68 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="logo">vika.</a>
+
+    <h1>Создать аккаунт</h1>
+    <p class="subtitle">Присоединяйтесь к Vika Shop</p>
+
+    <form (submit)="$event.preventDefault(); submit()">
+      <label for="name">Имя *</label>
+      <input
+        id="name"
+        type="text"
+        placeholder="Ваше имя"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+
+      <label for="email">Email *</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="example@mail.com"
+        [value]="email()"
+        (input)="email.set($any($event.target).value)"
+      />
+
+      <label for="phone">Телефон</label>
+      <input
+        id="phone"
+        type="tel"
+        placeholder="+7 999 123-45-67"
+        [value]="phone()"
+        (input)="phone.set($any($event.target).value)"
+      />
+
+      <label for="password">Пароль *</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Минимум 8 символов"
+        [value]="password()"
+        (input)="password.set($any($event.target).value)"
+      />
+
+      <label for="confirmPassword">Повторите пароль *</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="Повторите пароль"
+        [value]="confirmPassword()"
+        (input)="confirmPassword.set($any($event.target).value)"
+      />
+
+      @if (error()) {
+        <div class="error-message">{{ error() }}</div>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Регистрация...' : 'Зарегистрироваться' }}
+      </button>
+    </form>
+
+    <p class="switch-auth">
+      Уже есть аккаунт?
+      <a routerLink="/login">Войти</a>
+    </p>
+  </div>
+</div>
